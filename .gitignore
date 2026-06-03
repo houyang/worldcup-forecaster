@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-*/
+*.egg-info/
+dist/
+build/
+
+# uv
+uv.lock
+
+# Local databases (created by Week 1+)
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+data/
+
+# Traces and ad-hoc outputs
+traces/
+outputs/
+*.log
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

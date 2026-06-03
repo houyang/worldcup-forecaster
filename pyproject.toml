@@ -1,0 +1,33 @@
+[project]
+name = "worldcup-forecaster"
+version = "0.1.0"
+description = "Agentic AI soccer match forecaster for UCL 2025/26 knockouts and FIFA World Cup 2026"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Provider router — talks to Ollama, DeepSeek, Anthropic, OpenAI, etc. through one API.
+    "litellm>=1.50.0",
+    # Strict schemas for tool inputs/outputs and structured model outputs.
+    "pydantic>=2.6",
+    # .env file loader so API keys stay out of the codebase.
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Installed later in Week 1 when we add the SQLite trace schema and Streamlit dashboard.
+# Kept separate so Day 1 installs are fast.
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/worldcup"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
